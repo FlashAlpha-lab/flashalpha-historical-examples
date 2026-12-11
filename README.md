@@ -56,7 +56,7 @@ the query returns the most recent earlier row; nothing else in the response dist
 the two. Point-in-time work should read it and drop or flag observations whose inputs
 precede the requested instant by more than the study tolerates.
 
-Full reference: <https://flashalpha.com/docs/lab-api-overview#response-envelope>
+Full reference: [response envelope docs](https://flashalpha.com/docs/lab-api-overview?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-historical-examples&utm_content=data-provenance#response-envelope)
 
 ## sell-window replay
 

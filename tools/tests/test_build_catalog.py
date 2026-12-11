@@ -63,15 +63,22 @@ def test_render_theme_readme(mock_repo: Path):
 
 
 def test_render_sitemap_includes_essay_urls(mock_repo: Path):
-    xml = render_sitemap(mock_repo, base_url="https://examples.flashalpha.com")
+    xml = render_sitemap(mock_repo, base_url="https://example.test")
     assert "<urlset" in xml
     assert "gamma-scalping" in xml
     assert "vrp-harvest" in xml
 
 
 def test_build_catalog_writes_all_outputs(mock_repo: Path):
-    build_catalog(mock_repo)
+    build_catalog(mock_repo, base_url="https://example.test")
     assert (mock_repo / "catalog.md").exists()
     assert (mock_repo / "llms.txt").exists()
     assert (mock_repo / "essays" / "a-dealer-positioning" / "README.md").exists()
     assert (mock_repo / "_sitemap.xml").exists()
+
+
+def test_build_catalog_skips_sitemap_without_origin(mock_repo: Path):
+    build_catalog(mock_repo)
+    assert (mock_repo / "catalog.md").exists()
+    assert (mock_repo / "llms.txt").exists()
+    assert not (mock_repo / "_sitemap.xml").exists()
