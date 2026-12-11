@@ -63,7 +63,7 @@ https://flashalpha.com/docs/lab-api-overview#response-envelope
 - [flashalpha-quantconnect on PyPI](https://pypi.org/project/flashalpha-quantconnect/)
 
 ## Underlying API
-- [historical.flashalpha.com](https://historical.flashalpha.com)
+- [FlashAlpha Historical API docs](https://flashalpha.com/docs/historical-api)
 
 ## Optional
 - [Glossary](docs/glossary.md)
