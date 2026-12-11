@@ -75,7 +75,7 @@ def render_llms_txt(repo: Path) -> str:
         "- [flashalpha-quantconnect on PyPI](https://pypi.org/project/flashalpha-quantconnect/)",
         "",
         "## Underlying API",
-        "- [historical.flashalpha.com](https://historical.flashalpha.com)",
+        "- [FlashAlpha Historical API docs](https://flashalpha.com/docs/historical-api)",
         "",
         "## Optional",
         "- [Glossary](docs/glossary.md)",
@@ -167,11 +167,15 @@ def render_sitemap(repo: Path, base_url: str) -> str:
     return "\n".join(lines) + "\n"
 
 
-def build_catalog(repo: Path, base_url: str = "https://examples.flashalpha.com") -> None:
-    """Write catalog.md, llms.txt, per-theme READMEs, _sitemap.xml."""
+def build_catalog(repo: Path, base_url: str | None = None) -> None:
+    """Write catalog.md, llms.txt and per-theme READMEs.
+
+    _sitemap.xml needs a site origin, so it is written only when base_url is given.
+    """
     (repo / "catalog.md").write_text(render_catalog_md(repo), encoding="utf-8")
     (repo / "llms.txt").write_text(render_llms_txt(repo), encoding="utf-8")
-    (repo / "_sitemap.xml").write_text(render_sitemap(repo, base_url), encoding="utf-8")
+    if base_url:
+        (repo / "_sitemap.xml").write_text(render_sitemap(repo, base_url), encoding="utf-8")
     for theme_slug, theme_dir_name in THEMES_DIR_MAP.items():
         theme_path = repo / "essays" / theme_dir_name
         if theme_path.is_dir():
@@ -183,7 +187,9 @@ def build_catalog(repo: Path, base_url: str = "https://examples.flashalpha.com")
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description="Build catalog.md / llms.txt / theme READMEs / sitemap")
     p.add_argument("--repo-root", default=".")
-    p.add_argument("--base-url", default="https://examples.flashalpha.com")
+    p.add_argument("--base-url", default=None,
+                   help="Site origin for _sitemap.xml, for example https://example.com. "
+                        "Without it, no sitemap is written or checked.")
     p.add_argument("--check", action="store_true",
                    help="Build into a temp dir and diff against current; fail on drift.")
     args = p.parse_args(argv)
@@ -194,8 +200,11 @@ def main(argv: list[str] | None = None) -> int:
             tmp_root = Path(td) / "repo"
             shutil.copytree(args.repo_root, tmp_root)
             build_catalog(tmp_root, args.base_url)
-            # Diff: catalog.md, llms.txt, _sitemap.xml
-            for f in ["catalog.md", "llms.txt", "_sitemap.xml"]:
+            # Diff: catalog.md, llms.txt, and _sitemap.xml when an origin is given
+            checked = ["catalog.md", "llms.txt"]
+            if args.base_url:
+                checked.append("_sitemap.xml")
+            for f in checked:
                 src = Path(args.repo_root) / f
                 dst = tmp_root / f
                 if not src.exists() or not filecmp.cmp(dst, src, shallow=False):
