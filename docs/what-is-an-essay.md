@@ -40,7 +40,7 @@ Every essay lives at `essays/<theme>/<NN>-<slug>/`. Inside:
 ### `README.md`
 
 The human-facing prose with strict YAML frontmatter on top. GitHub renders it
-on the file page; the hosted site at `examples.flashalpha.com` builds it into
+on the file page; the hosted essay site builds it into
 the public-facing essay. Section structure is fixed: `## The intuition` →
 `## The setup` → `## The algorithm` → `## Running it` → `## Results` →
 `## Sensitivity` → `## Variations` → `## When it fails` → `## FAQ` →
@@ -211,7 +211,7 @@ against it.
 Every essay carries a `status` field. The status drives three behaviours:
 
 - Inclusion in `catalog.md` and `llms.txt`.
-- Inclusion in the hosted site at `examples.flashalpha.com`.
+- Inclusion in the hosted essay site.
 - Severity of CI failures (drafts are allowed to be flaky; stable essays
   are not).
 

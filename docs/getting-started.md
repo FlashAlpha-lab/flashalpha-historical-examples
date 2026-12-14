@@ -296,9 +296,8 @@ re-run with a one-day-newer `end` date in `config.json`.
 - **[FlashAlpha QuantConnect bridge](https://github.com/FlashAlpha-lab/flashalpha-quantconnect)**
   — the package every essay depends on. Source, issues, release notes,
   data-types reference.
-- **[examples.flashalpha.com](https://examples.flashalpha.com)** — the
-  hosted version of this repo with full-text search, equity-curve previews,
-  and per-essay FAQ rich results. Live post-launch.
+- **[FlashAlpha Historical API docs](https://flashalpha.com/docs/historical-api?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-historical-examples&utm_content=getting-started)**:
+  the endpoints, parameters and response fields behind every essay.
 - **[QuantConnect LEAN docs](https://www.quantconnect.com/docs/v2/lean-cli)**
   — canonical reference for the `lean` CLI and the algorithm framework.
 
