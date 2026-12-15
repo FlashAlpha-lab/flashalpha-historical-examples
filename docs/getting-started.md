@@ -251,8 +251,8 @@ Docker isn't running. Start Docker Desktop (Mac/Windows) or
 the key works against the FlashAlpha API directly:
 
 ```bash
-curl -H "Authorization: Bearer $FLASHALPHA_API_KEY" \
-  https://api.flashalpha.com/v1/exposure/gex?ticker=SPY
+curl -H "X-Api-Key: $FLASHALPHA_API_KEY" \
+  https://lab.flashalpha.com/v1/exposure/levels/SPY
 ```
 
 ### Backtest hangs at "Launching algorithm"
