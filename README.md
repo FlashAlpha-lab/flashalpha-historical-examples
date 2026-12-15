@@ -64,8 +64,8 @@ Full reference: [response envelope docs](https://flashalpha.com/docs/lab-api-ove
 
 ## Get access
 
-The Historical API requires the **Alpha tier ($1,499/mo)**: the only public source
-of aggregate vanna/charm exposure and point-in-time replay since 2017.
+The Historical API requires the **Alpha tier ($1,499/mo)**. It replays GEX, VRP and
+aggregate vanna and charm exposure at any minute, with SPY from 2017-01-03.
 
 Quant teams, prop desks, and vol funds:
 **[flashalpha.com/for-quant-teams](https://flashalpha.com/for-quant-teams?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-historical-examples)**
