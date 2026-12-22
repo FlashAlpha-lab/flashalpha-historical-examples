@@ -6,7 +6,7 @@
 > **Point-in-time replay since 2017.** Backtest dealer positioning (GEX, VRP,
 > vanna/charm, max pain) at any minute since 2017-01-03, then trade the same
 > endpoints live. No look-ahead, no training-serving skew. The Historical API
-> is an **Alpha tier** capability.
+> starts at the **Growth tier** (the last 12 months); **Alpha** covers the full archive.
 
 🚧 Pre-launch. Design spec at [`docs/superpowers/specs/2026-05-30-flashalpha-historical-examples-design.md`](docs/superpowers/specs/2026-05-30-flashalpha-historical-examples-design.md).
 
@@ -60,12 +60,13 @@ Full reference: [response envelope docs](https://flashalpha.com/docs/lab-api-ove
 
 ## sell-window replay
 
-[sell-window](https://flashalpha.com/docs/lab-api-strategies-sell-window?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-historical-examples&utm_content=sell-window) answers "should you sell options today?" every session for SPY, QQQ and IWM. More than 5 million backtests led to it. Replay it for any session since 2018 with `GET https://historical.flashalpha.com/v1/strategies/sell-window/{symbol}?at=<session>T09:35:00`, which returns the backtest's entry strikes (Alpha or higher). SDK methods are in [flashalpha-historical-python](https://github.com/FlashAlpha-lab/flashalpha-historical-python) and the other historical SDKs. See [every backtested trade](https://flashalpha.com/articles/sell-window-backtest-every-trade-2018-2026?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-historical-examples&utm_content=sell-window).
+[sell-window](https://flashalpha.com/docs/lab-api-strategies-sell-window?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-historical-examples&utm_content=sell-window) answers "should you sell options today?" every session for SPY, QQQ and IWM. More than 5 million backtests led to it. Replay it for any session since 2018 with `GET https://historical.flashalpha.com/v1/strategies/sell-window/{symbol}?at=<session>T09:35:00`, which returns the backtest's entry strikes (Growth covers the last 12 months, Alpha any session since 2018). SDK methods are in [flashalpha-historical-python](https://github.com/FlashAlpha-lab/flashalpha-historical-python) and the other historical SDKs. See [every backtested trade](https://flashalpha.com/articles/sell-window-backtest-every-trade-2018-2026?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-historical-examples&utm_content=sell-window).
 
 ## Get access
 
-The Historical API requires the **Alpha tier ($1,499/mo)**. It replays GEX, VRP and
-aggregate vanna and charm exposure at any minute, with SPY from 2017-01-03.
+The Historical API starts at the **Growth tier ($299/mo)**, which covers the last 12 months.
+The **Alpha tier ($1,499/mo)** covers the full archive, with SPY from 2017-01-03. It replays
+GEX, VRP and aggregate vanna and charm exposure at any minute.
 
 Quant teams, prop desks, and vol funds:
 **[flashalpha.com/for-quant-teams](https://flashalpha.com/for-quant-teams?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-historical-examples)**
